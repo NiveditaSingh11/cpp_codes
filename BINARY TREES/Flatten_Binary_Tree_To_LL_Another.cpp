@@ -37,6 +37,20 @@ void flatten(Node* root){
         last->right=NULL;
     }
 }
+
+void flatten_two(Node* root){
+    Node* lst= root->left;
+    Node* rst= root->right;
+    root->left=NULL;
+    root->right=NULL;
+
+    flatten(lst);
+    flatten(rst);
+    root->right=lst;
+    Node* last=root; // ye lst ka last element hoga
+    while(last->right != NULL) last=last->right;
+    last->right=rst;
+}
 void printFlatten(Node* root){
     Node* curr = root;
     while(curr != NULL){
