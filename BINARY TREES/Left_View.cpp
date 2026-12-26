@@ -22,7 +22,7 @@ void view(Node* root, int level, vector<int>& ans){
     
 }
 
-vector<int> rightView(Node* root){
+vector<int> leftView(Node* root){
     vector<int> ans;
     view(root,0,ans);
     return ans;
@@ -51,7 +51,7 @@ int main(){
 
     f->right = i;
 
-    vector<int> res = rightView(a);
+    vector<int> res = leftView(a);
     for(int j = 0; j < res.size(); j++){
         cout << res[j] << "  ";
     }
