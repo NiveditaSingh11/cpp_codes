@@ -13,8 +13,15 @@ class Node{
     }
 };
 vector<int> boundaryTraversal(Node* root){
-    vector<int> ans ;
-    leftBoundary(root, ans);
+    vector<int> ans ; 
+    if(root==NULL) return ans;
+
+    if(root->left==NULL&& root->right==NULL) {
+        ans.push_back(root->val);
+        return ans;
+    }
+    ans.push_back(root->val);
+    leftBoundary(root->left, ans);
     leafNodes(root,ans);
     rightBoundary(root->right,ans);
     return(ans);
