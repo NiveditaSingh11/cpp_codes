@@ -44,7 +44,7 @@ void leafNodes(Node* root,vector<int> & ans){
 }
 void rightBoundary(Node* root,vector<int> & ans){
     while(root!=NULL) {
-        if(root->left ==NULL &&root->right) break;
+        if(root->left ==NULL &&root->right==NULL) break;
         if(root->right!=NULL) root=root->right;
         else root=root->left;
         ans.push_back(root->val);
